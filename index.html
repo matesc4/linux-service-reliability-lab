@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Linux Service Reliability Lab</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#112c3b;--teal:#08675f;--cream:#f7f6ef;--sea:#b6edd9;--line:#d5ded8;--dim:#465f69;--gold:#ffce72;--red:#a03921;--blue:#314fa1}
+body{margin:0;background:var(--cream);font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink)}button,a{color:inherit}button{font:inherit;font-weight:650;cursor:pointer;background:white;border:1px solid #becdc9;padding:10px 16px;border-radius:9px;min-height:44px;line-height:1.28}button:hover{border-color:var(--teal);background:#edf6f1}button:focus-visible,a:focus-visible{outline:3px solid #e68a13;outline-offset:3px}
+.wrap{width:min(1110px,91vw);margin:auto}header{background:#102e3e;color:#fffefa;padding:23px 0 42px;overflow:hidden}nav,.flex,.tabs,.row,footer,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.between,footer{justify-content:space-between}
+.small,code,.num{font:600 .79rem/1.55 Consolas,ui-monospace,monospace;letter-spacing:.065em}.small{text-transform:uppercase}.brand{display:flex;align-items:center;gap:12px;color:var(--sea)}.brand b{background:var(--sea);color:var(--ink);padding:4px 10px;border-radius:4px}.switch{display:flex;border:1px solid #52707c;border-radius:10px;padding:3px}.switch button{min-height:37px;border:0;color:white;background:transparent;padding:7px 15px;border-radius:7px}.switch button[aria-pressed=true]{color:var(--ink);background:white}.lead{display:grid;grid-template-columns:1fr 218px;gap:30px;align-items:center;margin-top:27px}.lead p{margin:14px 0 0;color:#d0e3e5;max-width:740px;font-size:1.07rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4.2vw,3.55rem);line-height:1.05;letter-spacing:-.043em;font-weight:700;max-width:800px}h2{font-size:1.38rem;letter-spacing:-.028em;line-height:1.22}h3{font-size:1.04rem;line-height:1.38}main{padding:27px 0}.tabs{gap:8px;margin:10px 0 21px}.tabs button[aria-pressed=true],.solid{background:var(--ink);color:white;border-color:var(--ink)}.solid:hover{background:var(--teal)}
+.muted{color:var(--dim)}.shell{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:18px}.sheet,.card{border:1px solid var(--line);border-radius:18px;background:white;padding:25px;min-width:0}.card{background:#e2f2eb;border-color:#c1dfd2;display:flex;flex-direction:column;gap:16px}.card.warn{background:#fcecdc;border-color:#edd3ba}.card.unknown{background:#e6ecfa;border-color:#c2d0ed}.tag{border-radius:7px;font:700 .77rem/1.4 Consolas,monospace;padding:4px 9px;letter-spacing:.025em;white-space:nowrap;display:inline-block;width:fit-content}.ok{background:#d8f4e8;color:#075b4c}.bad{background:#ffe0cb;color:#933518}.info{background:#dce7ff;color:#2d4696}.card h2{font-size:1.65rem;overflow-wrap:anywhere}.card .tag{background:var(--ink);color:white}.card .rule{height:1px;background:#1a3b482d}.card p{font-size:.98rem}.note{font-size:.92rem;color:var(--dim);margin-top:7px}.card .small{margin-bottom:5px}.metric{font-size:2.1rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.045em}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tiles .note{font-size:.82rem}
+.extract{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:15px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;padding:18px 22px}.extract code{font-size:.88rem;letter-spacing:0;color:#075e5c;overflow-wrap:anywhere}.extract span{color:var(--dim)}footer{font-size:.88rem;padding:16px 0 30px!important;border-top:1px solid var(--line);color:var(--dim)}footer a{color:var(--teal);font-weight:650}
+.track{display:flex;flex-direction:column;gap:7px;margin:22px 0 12px}.step{display:grid;position:relative;grid-template-columns:37px 1fr auto;text-align:left;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:11px;width:100%;background:#fbfcf9}.step[aria-pressed=true]{border:2px solid var(--teal);padding:12px;background:#f0faf6}.bubble{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;background:var(--ink);color:white;font-family:Consolas,monospace;font-size:.88rem}.step small{display:block;color:var(--dim);font-weight:400;margin-top:4px}.detail{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.detail p{margin-top:5px}.meter{height:7px;border-radius:6px;overflow:hidden;background:#dfe7e4;margin-top:9px}.meter i{height:100%;display:block;background:var(--teal);border-radius:6px}.meter i.bad{background:#c35532}.meter i.info{background:#607cc5}.checks{margin-top:14px}.check{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.25fr 1fr 92px;align-items:center;gap:14px}.check:last-child{padding-bottom:0}.check small{font-size:.82rem;color:var(--dim)}.check strong{display:block;font-variant-numeric:tabular-nums;font-size:.97rem}.check button{padding:9px 5px;font-size:.84rem;width:100%}.check .tag{justify-self:end}.values{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}.check button[aria-pressed=true]{background:#e1f4ee;color:var(--teal);border-color:#82b5aa}.check button[aria-pressed=false]{background:#fff5ee;color:var(--red);border-color:#e6ad89}.card ul{margin:0;padding:0 0 0 18px;font-size:.93rem}.card li+li{margin-top:10px}.plain{font-size:.88rem;background:transparent}.card .plain{margin-top:auto}.lead svg{width:100%;height:auto}.footnote{font-size:.89rem;max-width:78ch}.step b{font-weight:650}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.lead{grid-template-columns:1fr 115px}.card{gap:14px}.lead p{font-size:1rem}.check{grid-template-columns:1.2fr 1fr 95px}}
+@media(max-width:620px){.lead{grid-template-columns:1fr}.lead svg{display:none}header{padding:16px 0 26px}.lead{margin-top:18px}.brand{gap:7px;font-size:.69rem}.sheet,.card{padding:17px}.extract{grid-template-columns:1fr;gap:6px}.tabs button{padding:10px 11px;font-size:.9rem}.check{grid-template-columns:1fr 86px;gap:6px 12px}.check>:nth-child(2){grid-column:1;grid-row:2}.check>:last-child{grid-row:1/3;grid-column:2}.step{grid-template-columns:33px 1fr;gap:7px 10px}.step .tag{grid-column:2}.switch button{padding:6px 11px}.track{margin-top:14px}.sheet h2{font-size:1.22rem}h1{font-size:2rem}.wrap{width:92vw}.switch{margin-left:auto}nav{gap:5px}}
+@media print{header{background:white;color:var(--ink)}header p,.lead p,.brand{color:var(--ink)}button:not([aria-pressed=true]):not(.step),.switch,.lead svg{display:none}.shell{display:block}.card{margin-top:10px}}</style></head>
+<body><header><div class="wrap"><nav><div class="small brand"><b>01</b> Linux / systemd</div><div class="switch" id="language" role="group"><button id="de" lang="de">DE</button><button id="en" lang="en">EN</button></div></nav>
+<div class="lead"><div><h1 id="title"></h1><p id="intro"></p></div><svg aria-hidden="true" viewBox="0 0 220 132"><defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle fill="#658996" cx="3" cy="3" r="1.1"/></pattern></defs><rect width="220" height="132" fill="url(#grid)"/><path d="M5 69H43L60 30L80 108L103 62H142L156 43L175 81L191 62H214" fill="none" stroke="#b6edd9" stroke-width="5" stroke-linejoin="round"/><circle cx="142" cy="62" r="8" fill="#ffce72"/></svg></div></div></header>
+<main class="wrap"><noscript>Bitte JavaScript aktivieren oder README.de.md lesen. / Enable JavaScript or read README.md.</noscript>
+<div id="caseLabel" class="small muted"></div><div id="tabs" role="group" aria-labelledby="caseLabel" class="tabs"></div>
+<div class="shell"><section id="sheet" class="sheet"></section><aside class="card" id="result"></aside></div>
+<div class="extract"><span class="small" id="runLabel"></span><code id="cmd"></code></div>
+<div id="live" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div></main>
+<footer class="wrap"><p class="footnote" id="scope"></p><a id="guide"></a></footer>
+<script id="data" type="application/json">{"lab":true,"names":{"recover":["Erholung","Recovery"],"stale":["Falsche Antwort","Wrong reply"],"limit":["Startlimit","Start limit"]},"cases":{"recover":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"match","result":"success"}],"stale":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"wrong","result":"success"}],"limit":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"match","result":"success"},{"state":"active","generation":3,"probe":"match","result":"success"},{"state":"failed","generation":3,"probe":"none","result":"start-limit-hit"}]},"rules":[]}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const {cases, names, lab, rules}=data;
+let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"de";
+let chosen=Object.keys(cases)[lab?0:1], selected=0;
+const edits=new Set();
+const $=id=>document.getElementById(id);
+const tr=(de,en)=>lang==="de"?de:en;
+const label=pair=>tr(...pair);
+function el(tag,cls="",text=""){
+  const n=document.createElement(tag); n.className=cls; n.textContent=text; return n;
+}
+function btn(text,active,handler,id,cls=""){
+  const n=el("button",cls,text);n.type="button";n.id=id;
+  n.setAttribute("aria-pressed",String(active));n.onclick=()=>{handler();draw();$(id)?.focus({preventScroll:true})};return n;
+}
+function tile(value,caption){const n=el("div");n.append(el("div","metric",value),el("p","note",caption));return n}
+function box(code,bg,title,a,b){
+  const c=$("result");c.className="card "+bg;
+  const tiles=el("div","tiles");tiles.append(tile(...a),tile(...b));
+  c.replaceChildren(el("span","tag",code),el("h2","",title),tiles,el("div","rule"));
+  $("live").textContent=code+" · "+title;
+  return c;
+}
+function add(c,head,text){
+ const n=el("div");n.append(el("div","small muted",head),el("p","",text));c.append(n);
+}
+function service(){
+ const rows=cases[chosen], track=el("div","track"), sheet=$("sheet");
+ const fail=rows.at(-1).state==="failed", stale=rows.at(-1).probe==="wrong";
+ const count=rows.filter(r=>r.probe==="match").length;
+ sheet.append(el("h2","",tr("Was meldet der Dienst?","What does the service report?")),
+   el("p","note",tr("Messpunkt auswählen und die Antwort mit dem Prozessstatus vergleichen.","Select a checkpoint to compare the reply with the process state.")));
+ rows.forEach((r,i)=>{
+  const good=r.probe==="match", stop=r.state==="failed";
+  const b=btn("",i===selected,()=>selected=i,"step"+i,"step");
+  const t=el("div");
+  t.append(el("b","",stop?tr("Start verweigert","Start rejected"):i===0?tr("Ausgangslage","Baseline"):tr("Neustart ","Restart ")+i),
+    el("small","",r.state+" · "+(stop?r.result:tr("Prozess ","Process ")+r.generation)));
+  b.append(el("span","bubble","0"+(i+1)),t,el("span","tag "+(good?"ok":"bad"),good?tr("Antwort korrekt","Reply matched"):stop?tr("Kein Start","No start"):tr("Falsche Antwort","Wrong reply")));
+  track.append(b);
+ });
+ const entry=rows[selected];
+ const desc=entry.state==="failed"?tr("Nach drei Starts innerhalb des Zeitfensters lässt systemd keinen vierten Start zu. Es gibt keine weitere Antwort.","After three starts within the time window, systemd refuses a fourth. There is no further response."):
+ entry.probe==="wrong"?tr("Der neue Prozess läuft, liefert aber einen alten Wert. Der Vergleich mit der frischen Prüfanfrage schlägt fehl.","The new process is active but returns an old value. The reply does not match the fresh probe."):
+ selected===0?tr("Der erste Prozess gibt die frische Prüfanfrage korrekt zurück. Danach beendet sich der Testdienst gezielt mit Code 23.","The first process echoes a fresh challenge. The test service then deliberately exits with code 23."):
+ tr("Die Aufrufkennung hat gewechselt und der Neustartzähler ist gestiegen. Der neue Prozess beantwortet die Prüfanfrage korrekt.","The invocation ID changed and the restart counter advanced. The new process correctly echoes the challenge.");
+ const d=el("div","detail"); d.append(el("h3","",tr("Messpunkt ","Checkpoint ")+(selected+1)+" / "+rows.length),el("p","muted",desc));sheet.append(track,d);
+ const c=box(fail?"LIMIT":stale?"STALE":"RECOVERED",fail||stale?"warn":"",
+  fail?tr("Startlimit erreicht","Start limit reached"):stale?tr("Dienst nicht freigeben","Hold the release"):tr("Dienst wiederhergestellt","Service recovered"),
+  [rows.at(-1).generation,tr("Prozesse","Processes")],[count+" / "+rows.filter(r=>r.probe!=="none").length,tr("Korrekte Antworten","Matching replies")]);
+ add(c,tr("Auswirkung","Impact"),fail?tr("Der Testdienst bleibt nach dem letzten Fehler gestoppt.","The test service stays down after the last failure."):stale?tr("Der Prozessstatus allein würde den Fehler verdecken.","The process state alone would hide the failure."):tr("Die Funktion ist nach dem Neustart am Messpunkt bestätigt.","Functionality was verified at the post-restart checkpoint."));
+ add(c,tr("Nächster Schritt","Next step"),fail?tr("Fehlerursache klären, bevor der Dienst erneut gestartet wird.","Find the cause before attempting another start."):stale?tr("Den Antwortpfad prüfen und erst nach einer gültigen Antwort freigeben.","Inspect the response path and require a valid reply before release."):tr("Weitere Neustarts beobachten. Die Stichprobe belegt keine durchgängige Verfügbarkeit.","Watch for more restarts. A sample does not prove continuous availability."));
+ $("cmd").textContent="python3 lab.py replay "+chosen+" --lang "+lang;
+}
+function draw(){
+ document.documentElement.lang=lang;
+ document.title=$("title").textContent=lab?tr("Läuft der Dienst wieder?","Is the service back?"):tr("Kann die Wartung starten?","Can maintenance begin?");
+ $("intro").textContent=lab?tr("Ein Testdienst beendet sich mit Code 23. Vergleiche drei Verläufe und prüfe, ob nach dem Neustart auch die richtige Antwort zurückkommt.","A test service exits with code 23. Compare three outcomes and check whether the restarted service returns the right answer."):tr("Eine virtuelle Maschine, sieben Prüfungen. Entscheide, ob Zeit, Ressourcen und Nachweise für das Wartungsfenster ausreichen.","One virtual machine, seven checks. Decide whether time, resources and evidence are sufficient for the maintenance window.");
+ $("caseLabel").textContent=tr("Beispielfall","Example case");
+ $("language").setAttribute("aria-label",tr("Sprache","Language"));
+ for(const l of ["de","en"])$(l).setAttribute("aria-pressed",String(l===lang));
+ $("tabs").replaceChildren(...Object.keys(cases).map(k=>btn(label(names[k]),k===chosen,()=>{chosen=k;selected=0;edits.clear()},"case-"+k)));
+ $("sheet").replaceChildren(); service();
+ $("runLabel").textContent=tr("Lokal nachstellen","Reproduce locally");
+ $("scope").textContent=lab?tr("Offline-Wiedergabe mit Testdaten. Für den echten systemd-Versuch die Anleitung öffnen.","Offline replay with test data. See the guide for the live systemd exercise."):tr("Synthetische Daten und Beispielgrenzen. Kein Zugriff auf Hosts, keine Änderungen.","Synthetic inputs and sample limits. No host access or changes.");
+ $("guide").textContent=tr("Anleitung lesen ↗","Read the guide ↗"); $("guide").href=tr("README.de.md","README.md");
+}
+for (const l of ["de","en"])$(l).onclick=()=>{lang=l;draw();try{history.replaceState(null,"","?lang="+l)}catch{}};
+draw();
+</script></body></html>
