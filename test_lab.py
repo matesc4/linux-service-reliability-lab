@@ -1,3 +1,4 @@
+import io
 import json
 import subprocess
 import sys
@@ -59,6 +60,11 @@ class LabTests(unittest.TestCase):
         self.assertFalse(lab.confirmed_limit(state, "fake.service"))
 
     def test_offline_cli(self):
+        expected = {
+            "recover": ("recovered", "Neustart belegt", "Restart verified"),
+            "stale": ("stale", "Freigabe stoppen", "Hold the release"),
+            "limit": ("limit", "Keine weiteren Starts", "Stop retries"),
+        }
         for name in lab.CASES:
             for lang in ("de", "en"):
                 result = subprocess.run([sys.executable, "-B", str(lab.HERE / "lab.py"),
@@ -69,6 +75,31 @@ class LabTests(unittest.TestCase):
                 self.assertEqual(data["mode"], "replay")
                 self.assertEqual(data["test"], "PASS")
                 self.assertEqual(data["observations"], sample(name))
+                verdict, de, en = expected[name]
+                self.assertEqual(data["verdict"], verdict)
+                self.assertIn(de if lang == "de" else en, data["action"])
+
+    def replay_as_recovery(self, rows):
+        output = io.StringIO()
+        with patch.object(sys, "argv", ["lab.py", "replay", "recover"]), \
+                patch.object(lab.Path, "read_text", return_value=json.dumps(rows)), \
+                patch.object(sys, "stdout", output):
+            self.assertEqual(lab.main(), 1)
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["test"], "FAIL")
+        return report
+
+    def test_wrong_reply_blocks_expected_recovery(self):
+        report = self.replay_as_recovery(sample("stale"))
+        self.assertEqual(report["verdict"], "stale")
+        self.assertIn("Hold the release", report["action"])
+
+    def test_missing_probe_requires_new_observation(self):
+        rows = sample()
+        rows[1]["probe"] = "none"
+        report = self.replay_as_recovery(rows)
+        self.assertEqual(report["verdict"], "unknown")
+        self.assertIn("repeat the test", report["action"])
 
 
 if __name__ == "__main__":

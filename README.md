@@ -4,6 +4,10 @@
 
 A service restarts after a failure and reports `active`. Can support close the incident? The deciding question is whether the new process **answers a fresh request correctly**. This lab checks both signals independently.
 
+**[Support case · Service active, wrong reply](SUPPORT-CASE.md)** — customer update, release decision and handoff.
+
+[Offline CI runs](https://github.com/matesc4/linux-service-reliability-lab/actions/workflows/ci.yml) cover the replay, bilingual CLI and preview. Live systemd checks run separately.
+
 ![Process 1 responds correctly. After exit 23, process 2 is active but returns the wrong reply.](preview.svg)
 
 ## Try it in a minute
@@ -47,6 +51,6 @@ python3 lab.py live limit --lang en
 
 ## Observations and limits
 
-All three live cases produced the expected normalized sequences on Ubuntu under WSL2 with systemd 259 and Python 3.14.4. The journal confirmed the start limit in the third case. The twelve automated tests run without a live service. They cover missing replies, repeated process generations, incomplete observations and an unrelated journal message.
+All three live cases produced the expected normalized sequences on Ubuntu under WSL2 with systemd 259 and Python 3.14.4. The journal confirmed the start limit in the third case. The automated tests run without a live service. They cover missing replies, repeated process generations, incomplete observations and an unrelated journal message.
 
 Point-in-time probes cannot establish continuous availability. The exercise concerns a synthetic echo service. It makes no claim about customer environments, high availability or a specific enterprise distribution.

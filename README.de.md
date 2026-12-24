@@ -4,6 +4,10 @@
 
 Ein Dienst startet nach einem Fehler neu und meldet `active`. Kann der Support den Vorfall schließen? Entscheidend ist, ob der neue Prozess eine **frische Anfrage korrekt beantwortet**. Dieses Lab prüft beides getrennt.
 
+**[Supportfall · Dienst aktiv, Antwort falsch](SUPPORT-CASE.de.md)** — Kundeninformation, Freigabe und Übergabe.
+
+Die [CI-Läufe](https://github.com/matesc4/linux-service-reliability-lab/actions/workflows/ci.yml) prüfen die Beispieldaten, die zweisprachige Kommandozeile und die Vorschau offline. Der echte systemd-Versuch läuft separat.
+
 ![Der erste Prozess antwortet korrekt. Nach Exit 23 läuft Prozess 2, liefert aber einen falschen Wert.](preview.de.svg)
 
 ## In einer Minute ausprobieren
@@ -47,6 +51,6 @@ python3 lab.py live limit --lang de
 
 ## Messprotokoll und Grenzen
 
-Die drei obigen Live-Fälle wurden mit Ubuntu unter WSL2, systemd 259 und Python 3.14.4 ausgeführt. Alle drei ergaben die erwarteten normalisierten Messfolgen. Im dritten Fall bestätigte das Journal die Startsperre. Die zwölf automatisierten Tests pro Lauf nutzen keinen laufenden Dienst. Sie prüfen unter anderem fehlende Antworten, identische Prozesskennungen in der normalisierten Folge, eine unvollständige Messreihe und eine unpassende Journalmeldung.
+Die drei obigen Live-Fälle wurden mit Ubuntu unter WSL2, systemd 259 und Python 3.14.4 ausgeführt. Alle drei ergaben die erwarteten normalisierten Messfolgen. Im dritten Fall bestätigte das Journal die Startsperre. Die automatisierten Tests nutzen keinen laufenden Dienst. Sie prüfen unter anderem fehlende Antworten, identische Prozesskennungen in der normalisierten Folge, eine unvollständige Messreihe und eine unpassende Journalmeldung.
 
 Die Stichproben belegen keine lückenlose Verfügbarkeit. Der Versuch untersucht einen künstlichen Echo-Dienst. Er bewertet weder Kundenumgebungen noch Hochverfügbarkeit oder eine konkrete Enterprise-Distribution.
