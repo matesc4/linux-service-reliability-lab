@@ -60,3 +60,7 @@ python3 lab.py live limit --lang en
 All three live cases produced the expected normalized sequences on Ubuntu under WSL2 with systemd 259 and Python 3.14.4. The journal confirmed the start limit in the third case. The automated tests run without a live service. They cover missing replies, repeated process generations, incomplete observations and an unrelated journal message.
 
 Point-in-time probes cannot establish continuous availability. The exercise concerns a synthetic echo service. It makes no claim about customer environments, high availability or a specific enterprise distribution.
+
+## Related lab
+
+[Monitoring with systemd, Prometheus and Grafana](https://github.com/matesc4/github-showcase/blob/main/operations/monitoring/README.md). How can you tell a failed readiness check from a gap in observations? Try the five-minute synthetic trace.
