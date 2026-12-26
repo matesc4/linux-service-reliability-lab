@@ -1,8 +1,14 @@
-**Deutsch** · [English](README.md) · [Interaktive Ansicht](index.html?lang=de)
+**[Demo öffnen](https://matesc4.github.io/github-showcase/projects/linux-service-reliability-lab/index.html?lang=de)** · [Kernlogik](lab.py) · [Tests](test_lab.py) · **Deutsch** · [English](README.md)
 
 # Linux Service Reliability Lab
 
+*Eigenes Testprojekt · [Offline-Datei](index.html?lang=de) nach dem Herunterladen lokal öffnen.*
+
 Ein Dienst startet nach einem Fehler neu und meldet `active`. Kann der Support den Vorfall schließen? Entscheidend ist, ob der neue Prozess eine **frische Anfrage korrekt beantwortet**. Dieses Lab prüft beides getrennt.
+
+[**Live-Protokoll mit systemd**](evidence/live-stale.de.json) · `python3 lab.py live stale --lang de` · Prozess 1 antwortet korrekt. Nach dem Wechsel zu Prozess 2 kommt auf die neue Anfrage ein alter Wert zurück. Der Vorfall bleibt offen. Die Bereinigung wurde geprüft.
+
+Bei leerer oder abgebrochener Antwort fehlt der Nachweis (`unknown`). Eine falsche Antwort (`wrong`) setzt eine vollständige, nicht leere Zeile voraus.
 
 **[Supportfall · Dienst aktiv, Antwort falsch](SUPPORT-CASE.de.md)** — Kundeninformation, Freigabe und Übergabe.
 

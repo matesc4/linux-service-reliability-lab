@@ -1,8 +1,14 @@
-**English** · [Deutsch](README.de.md) · [Interactive view](index.html?lang=en)
+**[Open demo](https://matesc4.github.io/github-showcase/projects/linux-service-reliability-lab/index.html?lang=en)** · [Core logic](lab.py) · [Tests](test_lab.py) · **English** · [Deutsch](README.de.md)
 
 # Linux Service Reliability Lab
 
+*Personal lab · Download the project and open the [offline file](index.html?lang=en) locally.*
+
 A service restarts after a failure and reports `active`. Can support close the incident? The deciding question is whether the new process **answers a fresh request correctly**. This lab checks both signals independently.
+
+[**Live systemd record**](evidence/live-stale.json) · `python3 lab.py live stale --lang en` · Process 1 replies correctly. After the restart, process 2 returns an old value for a fresh request. Keep the incident open. Cleanup was verified.
+
+An empty or truncated reply leaves the evidence incomplete (`unknown`). A wrong reply (`wrong`) requires a complete, nonempty line.
 
 **[Support case · Service active, wrong reply](SUPPORT-CASE.md)** — customer update, release decision and handoff.
 

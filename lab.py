@@ -62,7 +62,18 @@ def exchange(endpoint, message):
         client.settimeout(0.6)
         client.connect(str(endpoint))
         client.sendall(message + b"\n")
-        return client.makefile("rb").readline(80).rstrip(b"\n")
+        with client.makefile("rb") as stream:
+            line = stream.readline(80)
+        # EOF, empty frames and unterminated lines carry no usable reply.
+        if len(line) < 2 or not line.endswith(b"\n"):
+            return None
+        return line[:-1]
+
+
+def probe_result(reply, nonce):
+    if not reply:
+        return "none"
+    return "match" if reply == nonce else "wrong"
 
 
 def confirmed_limit(info, unit):
@@ -129,7 +140,7 @@ def live(case):
                             and int(again.get("NRestarts", "-1")) == len(invocations)):
                         invocations.append(identity)
                         return dict(state=state, generation=len(invocations),
-                                    probe="match" if reply == nonce else "wrong", result=result)
+                                    probe=probe_result(reply, nonce), result=result)
                 time.sleep(0.07)
             raise RuntimeError("No complete checkpoint")
 
@@ -173,6 +184,7 @@ def main():
         passed = result == expected and rows == fixture
         print(json.dumps({"mode": args.mode, "case": args.case, "observations": rows,
                           "verdict": result, "summary": TEXT[result][lang], "action": ACTION[result][lang],
+                          **({"cleanup": "verified"} if args.mode == "live" else {}),
                           "test": "PASS" if passed else "FAIL"}, ensure_ascii=False, indent=2))
         return 0 if passed else 1
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
@@ -182,4 +194,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())

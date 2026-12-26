@@ -1,0 +1,23 @@
+{
+  "mode": "live",
+  "case": "stale",
+  "observations": [
+    {
+      "state": "active",
+      "generation": 1,
+      "probe": "match",
+      "result": "success"
+    },
+    {
+      "state": "active",
+      "generation": 2,
+      "probe": "wrong",
+      "result": "success"
+    }
+  ],
+  "verdict": "stale",
+  "summary": "Running, wrong reply",
+  "action": "Hold the release and inspect the response path.",
+  "cleanup": "verified",
+  "test": "PASS"
+}

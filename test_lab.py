@@ -13,6 +13,24 @@ def sample(case="recover"):
 
 
 class LabTests(unittest.TestCase):
+    @patch("lab.socket.AF_UNIX", 1, create=True)
+    @patch("lab.socket.socket")
+    def test_empty_or_truncated_response_cannot_prove_staleness(self, create):
+        client = create.return_value.__enter__.return_value
+        stream = client.makefile.return_value.__enter__.return_value
+        for line in (b"", b"\n", b"nonce", b"old", b"x" * 80):
+            with self.subTest(line=line):
+                stream.readline.return_value = line
+                reply = lab.exchange("fake", b"echo nonce")
+                self.assertIsNone(reply)
+                rows = sample()
+                rows[1]["probe"] = lab.probe_result(reply, b"nonce")
+                self.assertEqual(lab.classify(rows), "unknown")
+        for line, expected in ((b"old\n", "wrong"), (b"nonce\n", "match")):
+            stream.readline.return_value = line
+            reply = lab.exchange("fake", b"echo nonce")
+            self.assertEqual(lab.probe_result(reply, b"nonce"), expected)
+
     def test_examples(self):
         for case, verdict in [("recover", "recovered"), ("stale", "stale"), ("limit", "limit")]:
             self.assertEqual(lab.classify(sample(case)), verdict)
