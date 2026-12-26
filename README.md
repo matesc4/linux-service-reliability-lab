@@ -18,7 +18,7 @@ An empty or truncated reply leaves the evidence incomplete (`unknown`). A wrong 
 
 ## Try it in a minute
 
-Open `index.html` locally and select **EN**. Pick **Wrong reply**, then **Restart 1**. Compare it with **Recovery**. Both cases have a second active process. Only one returns the expected value. This offline view uses fixed samples and starts no services.
+Open `index.html` locally and select **EN**. The demo opens on **Wrong reply** at **Restart 1**. Process 2 is active but replies with `old`. For comparison, select **Recovery**, then **Restart 1**. Here process 2 echoes the requested value correctly. This offline view uses fixed samples and starts no services.
 
 | Case | Observation | Support recommendation |
 | --- | --- | --- |

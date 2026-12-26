@@ -24,13 +24,13 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4.2vw,3.55rem);line-height:1.05;lett
 <div class="extract"><span class="small" id="runLabel"></span><code id="cmd"></code></div>
 <div id="live" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div></main>
 <footer class="wrap"><p class="footnote" id="scope"></p><a id="guide"></a></footer>
-<script id="data" type="application/json">{"lab":true,"names":{"recover":["Erholung","Recovery"],"stale":["Falsche Antwort","Wrong reply"],"limit":["Startlimit","Start limit"]},"cases":{"recover":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"match","result":"success"}],"stale":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"wrong","result":"success"}],"limit":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"match","result":"success"},{"state":"active","generation":3,"probe":"match","result":"success"},{"state":"failed","generation":3,"probe":"none","result":"start-limit-hit"}]},"rules":[]}</script>
+<script id="data" type="application/json">{"lab":true,"initial":{"chosen":"stale","selected":1},"names":{"recover":["Erholung","Recovery"],"stale":["Falsche Antwort","Wrong reply"],"limit":["Startlimit","Start limit"]},"cases":{"recover":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"match","result":"success"}],"stale":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"wrong","result":"success"}],"limit":[{"state":"active","generation":1,"probe":"match","result":"success"},{"state":"active","generation":2,"probe":"match","result":"success"},{"state":"active","generation":3,"probe":"match","result":"success"},{"state":"failed","generation":3,"probe":"none","result":"start-limit-hit"}]},"rules":[]}</script>
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("data").textContent);
 const {cases, names, lab, rules}=data;
 let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"de";
-let chosen=Object.keys(cases)[lab?0:1], selected=0;
+let {chosen,selected}=data.initial;
 const edits=new Set();
 const $=id=>document.getElementById(id);
 const tr=(de,en)=>lang==="de"?de:en;
@@ -70,7 +70,7 @@ function service(){
  });
  const entry=rows[selected];
  const desc=entry.state==="failed"?tr("Nach drei Starts innerhalb des Zeitfensters lässt systemd keinen vierten Start zu. Es gibt keine weitere Antwort.","After three starts within the time window, systemd refuses a fourth. There is no further response."):
- entry.probe==="wrong"?tr("Der neue Prozess läuft, liefert aber einen alten Wert. Der Vergleich mit der frischen Prüfanfrage schlägt fehl.","The new process is active but returns an old value. The reply does not match the fresh probe."):
+ entry.probe==="wrong"?tr("Prozess 2 ist aktiv, antwortet aber mit „old“. Er sollte den Wert der neuen Prüfanfrage zurückgeben.","Process 2 is active but replies with “old”. It should echo the value from the new request."):
  selected===0?tr("Der erste Prozess gibt die frische Prüfanfrage korrekt zurück. Danach beendet sich der Testdienst gezielt mit Code 23.","The first process echoes a fresh challenge. The test service then deliberately exits with code 23."):
  tr("Die Aufrufkennung hat gewechselt und der Neustartzähler ist gestiegen. Der neue Prozess beantwortet die Prüfanfrage korrekt.","The invocation ID changed and the restart counter advanced. The new process correctly echoes the challenge.");
  const d=el("div","detail"); d.append(el("h3","",tr("Messpunkt ","Checkpoint ")+(selected+1)+" / "+rows.length),el("p","muted",desc));sheet.append(track,d);
@@ -88,7 +88,7 @@ function draw(){
  $("caseLabel").textContent=tr("Beispielfall","Example case");
  $("language").setAttribute("aria-label",tr("Sprache","Language"));
  for(const l of ["de","en"])$(l).setAttribute("aria-pressed",String(l===lang));
- $("tabs").replaceChildren(...Object.keys(cases).map(k=>btn(label(names[k]),k===chosen,()=>{chosen=k;selected=0;edits.clear()},"case-"+k)));
+ $("tabs").replaceChildren(...Object.keys(cases).map(k=>btn(label(names[k]),k===chosen,()=>{chosen=k;selected=k===data.initial.chosen?data.initial.selected:0;edits.clear()},"case-"+k)));
  $("sheet").replaceChildren(); service();
  $("runLabel").textContent=tr("Lokal nachstellen","Reproduce locally");
  $("scope").textContent=lab?tr("Offline-Wiedergabe mit Testdaten. Für den echten systemd-Versuch die Anleitung öffnen.","Offline replay with test data. See the guide for the live systemd exercise."):tr("Synthetische Daten und Beispielgrenzen. Kein Zugriff auf Hosts, keine Änderungen.","Synthetic inputs and sample limits. No host access or changes.");

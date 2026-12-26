@@ -18,7 +18,7 @@ Die [CI-Läufe](https://github.com/matesc4/linux-service-reliability-lab/actions
 
 ## In einer Minute ausprobieren
 
-Öffne `index.html` lokal. Wähle **Falsche Antwort** und dann **Neustart 1**. Vergleiche das Ergebnis mit **Erholung**. In beiden Fällen läuft der zweite Prozess. Nur bei der Erholung stimmt die Antwort. Die Ansicht zeigt feste Beispieldaten und startet keine Dienste.
+Öffne `index.html` lokal. Die Demo zeigt **Falsche Antwort** bei **Neustart 1**. Prozess 2 läuft, antwortet aber mit `old`. Wähle zum Vergleich **Erholung** und dann **Neustart 1**. Hier gibt Prozess 2 den angefragten Wert korrekt zurück. Die Ansicht zeigt feste Beispieldaten und startet keine Dienste.
 
 | Beispiel | Beobachtung | Empfehlung für den Support |
 | --- | --- | --- |
