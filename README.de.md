@@ -60,3 +60,7 @@ python3 lab.py live limit --lang de
 Die drei obigen Live-Fälle wurden mit Ubuntu unter WSL2, systemd 259 und Python 3.14.4 ausgeführt. Alle drei ergaben die erwarteten normalisierten Messfolgen. Im dritten Fall bestätigte das Journal die Startsperre. Die automatisierten Tests nutzen keinen laufenden Dienst. Sie prüfen unter anderem fehlende Antworten, identische Prozesskennungen in der normalisierten Folge, eine unvollständige Messreihe und eine unpassende Journalmeldung.
 
 Die Stichproben belegen keine lückenlose Verfügbarkeit. Der Versuch untersucht einen künstlichen Echo-Dienst. Er bewertet weder Kundenumgebungen noch Hochverfügbarkeit oder eine konkrete Enterprise-Distribution.
+
+## Ergänzende Arbeitsprobe
+
+[Monitoring mit systemd, Prometheus und Grafana](https://github.com/matesc4/github-showcase/blob/main/operations/monitoring/README.de.md). Woran erkennt man den Unterschied zwischen einer fehlgeschlagenen Bereitschaftsprüfung und einer Messlücke? Das Beispiel spielt fünf synthetische Minuten durch.
